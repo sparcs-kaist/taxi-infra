@@ -54,6 +54,9 @@ Environments for prod service
 ```
 # Required Environment variables
 PROXY_PORT=
+# Space-separated IPs or CIDRs of the TLS proxy as seen by Caddy.
+# The proxy must overwrite X-Forwarded-Proto with the original request scheme.
+TRUSTED_PROXY_CIDRS=
 OG_PORT=
 SESSION_KEY=
 JWT_SECRET_KEY=

@@ -1,0 +1,23 @@
+{
+	servers {
+		trusted_proxies static {$TRUSTED_PROXY_CIDRS}
+	}
+}
+
+:80 {
+	log
+
+	@backend path /api* /admin* /docs* /socket.io*
+	handle @backend {
+		uri /api/* strip_prefix /api
+		reverse_proxy taxi-back:80 {
+			header_up Host {host}
+			header_up X-Real-IP {remote_host}
+			header_up X-NginX-Proxy true
+		}
+	}
+
+	handle {
+		reverse_proxy taxi-front:80
+	}
+}
