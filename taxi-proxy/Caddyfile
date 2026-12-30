@@ -7,7 +7,15 @@
 :80 {
 	log
 
+	# 앱이 Cache-Control을 보내지 않은 응답에만 기본값을 붙임.
+	# API 응답은 로그인한 사용자마다 다르므로 CDN과 브라우저에 저장되지 않아야 함.
 	@backend path /api* /admin* /docs* /socket.io*
+	header @backend ?Cache-Control "no-store"
+
+	# HTML, env.js 등은 매번 원본에 변경 여부를 확인해야 함.
+	@page not path /api* /admin* /docs* /socket.io* /assets/* *.png *.ico *.svg
+	header @page ?Cache-Control "no-cache"
+
 	handle @backend {
 		uri /api/* strip_prefix /api
 		reverse_proxy taxi-back:80 {
