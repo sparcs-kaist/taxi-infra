@@ -90,6 +90,7 @@ services:
       - taxi-back
     volumes:
       - ./taxi-proxy:/etc/caddy:ro
+      - taxi-proxy-dev-logs:/var/log/caddy:rw
 
   taxi-mongo:
     container_name: taxi-mongo-dev
@@ -134,6 +135,8 @@ services:
 
 volumes:
   taxi-back-dev-logs:
+    external: true
+  taxi-proxy-dev-logs:
     external: true
   taxi-mongo-dev-data:
     external: true

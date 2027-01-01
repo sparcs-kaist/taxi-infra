@@ -89,6 +89,7 @@ services:
       - taxi-back
     volumes:
       - ./taxi-proxy:/etc/caddy:ro
+      - taxi-proxy-logs:/var/log/caddy:rw
 
   taxi-mongo:
     container_name: taxi-mongo
@@ -158,6 +159,8 @@ volumes:
   taxi-back-logs:
     external: true
   taxi-scheduler-logs:
+    external: true
+  taxi-proxy-logs:
     external: true
   taxi-ecr-helper-executable:
     external: true

@@ -90,7 +90,7 @@ GTM_ID=
 ONEAPP_TOKEN_SECRET=
 ```
 
-### Create named volumes to store persistent MongoDB data & logs, backend logs
+### Create named volumes to store persistent MongoDB data & logs, backend logs, proxy access logs
 
 ```bash
 $ docker volume create taxi-mongo-logs
@@ -103,6 +103,8 @@ $ docker volume create taxi-back-logs
 taxi-back-logs
 $ docker volume create taxi-scheduler-logs
 taxi-scheduler-logs
+$ docker volume create taxi-proxy-logs # taxi-proxy-dev-logs for dev service
+taxi-proxy-logs
 ```
 
 ### Compose up
