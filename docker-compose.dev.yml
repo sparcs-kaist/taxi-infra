@@ -49,6 +49,8 @@ services:
       - REDIS_PATH=redis://taxi-redis:6379
       - FRONT_URL=${FRONT_URL:-https://taxi.dev.sparcs.org}
       - ONEAPP_TOKEN_SECRET=${ONEAPP_TOKEN_SECRET}
+      - EXTERNAL_NOTIFICATION_API_BASE_URL=${EXTERNAL_NOTIFICATION_API_BASE_URL}
+      - EXTERNAL_NOTIFICATION_API_KEY=${EXTERNAL_NOTIFICATION_API_KEY}
     labels:
       - "com.centurylinklabs.watchtower.scope=taxi-dev"
       - 'com.centurylinklabs.watchtower.lifecycle.pre-update=curl -X POST -H ''Content-type: application/json'' --data ''{"text":"업데이트를 위해 taxi-back-dev 서비스를 종료시켰습니다."}'' ${SLACK_WATCHTOWER_WEBHOOK}'
