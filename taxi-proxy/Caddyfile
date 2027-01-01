@@ -1,6 +1,31 @@
 {
 	servers {
+		# 신뢰하는 프록시 목록은 환경마다 다르므로 docker-compose 파일에서 지정함.
 		trusted_proxies static {$TRUSTED_PROXY_CIDRS}
+
+		# X-Forwarded-For를 오른쪽부터 읽어 신뢰하지 않는 첫 IP를 {client_ip}로 사용함.
+		# 왼쪽 값은 클라이언트가 위조할 수 있음.
+		trusted_proxies_strict
+
+		# CF-Connecting-IP는 X-Forwarded-For에 신뢰하는 프록시 IP만 있을 때 사용함.
+		client_ip_headers X-Forwarded-For CF-Connecting-IP
+	}
+
+	# docker logs로 보는 접근 기록. 아래 access_file이 있으면 기본 로거에서 빠지므로 따로 지정함.
+	log access_console {
+		include http.log.access
+		output stderr
+	}
+
+	# 접근 기록을 docker logs 외에 볼륨에도 남겨 컨테이너를 재생성해도 유지함.
+	# 최대 30일, 약 2GB(압축 전)까지 보관함.
+	log access_file {
+		include http.log.access
+		output file /var/log/caddy/access.log {
+			roll_size 100MiB
+			roll_keep 20
+			roll_keep_for 720h
+		}
 	}
 }
 
@@ -20,7 +45,9 @@
 		uri /api/* strip_prefix /api
 		reverse_proxy taxi-back:80 {
 			header_up Host {host}
-			header_up X-Real-IP {remote_host}
+			# 백엔드의 로그, 요청 제한, 관리자 IP 확인이 모두 실제 IP 하나만 보도록 함.
+			header_up X-Forwarded-For {client_ip}
+			header_up X-Real-IP {client_ip}
 			header_up X-NginX-Proxy true
 		}
 	}
